@@ -1,0 +1,9 @@
+% Versione da stampare: fogli A4 con due pagine A5 per facciata, in ordine
+% di fascicolo. Compilare dopo main.tex. Stampare fronte/retro, "capovolgi sul
+% lato corto", al 100% (senza adatta alla pagina).
+\documentclass{article}
+\usepackage[a4paper,landscape]{geometry}
+\usepackage{pdfpages}
+\begin{document}
+\includepdf[pages=-,signature=16,nup=2x1,noautoscale]{main.pdf}
+\end{document}

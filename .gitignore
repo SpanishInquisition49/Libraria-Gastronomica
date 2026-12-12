@@ -1,0 +1,25 @@
+# LaTeX: file ausiliari e cartella di compilazione
+build/
+*.aux
+*.log
+*.toc
+*.out
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+
+# PDF generati dai sorgenti
+/main.pdf
+/libretto.pdf
+
+# Logo: render intermedi
+logo/work/renders/
+__pycache__/
+
+# Editor e sistema
+*.swp
+*~
+.DS_Store
