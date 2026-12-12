@@ -15,9 +15,6 @@ build/
 /main.pdf
 /libretto.pdf
 
-# Logo: render intermedi
-logo/work/renders/
-__pycache__/
 
 # Editor e sistema
 *.swp
