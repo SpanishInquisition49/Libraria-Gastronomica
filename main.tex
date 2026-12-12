@@ -49,15 +49,20 @@
 \renewcommand{\LettrineFontHook}{\color{rubrica}}
 
 % Larghezze: totale, porzioni, numero del passo, ingrediente, quantità, unità
-\RecipeWidths{\textwidth}{2cm}{0pt}{6.4cm}{1.4cm}{1.6cm}
+\RecipeWidths{\textwidth}{0pt}{0pt}{6.4cm}{1.4cm}{1.6cm}
 % Ingredienti in alto, procedimento a tutta larghezza: nascondo il numero
 % che cuisine mette accanto al blocco degli ingredienti
 \renewcommand*{\recipestepnumberfont}[2]{}
 % Ricette numerate in cifre romane
 \makeatletter
 \renewcommand*{\recipenumberfont}[2]{\Large\color{rubrica}\Roman{r@cipenumber}.}
+% Commensali a sinistra, sotto il titolo, sulla riga dei tempi: cosi' il titolo
+% ha tutta la larghezza della pagina
+\let\titolooriginale\r@cipetitle
+\renewcommand{\r@cipetitle}[3]{%
+  \titolooriginale{#1}{}{{\recipeservingsfont #2}\hfill #3}}
 \makeatother
-\renewcommand*{\recipetitlefont}{\Large\scshape\hyphenpenalty=10000\color{rubrica}}
+\renewcommand*{\recipetitlefont}{\Large\scshape\hyphenpenalty=10000\spaceskip=0.35em\relax\color{rubrica}}
 \renewcommand*{\recipeservingsfont}{\itshape}
 \renewcommand*{\recipetimefont}{\itshape}
 
@@ -109,10 +114,10 @@
 \clearpage
 \input{ricette/pane-in-padella}
 
-\sezione{Minestre e primi servizi}
+\sezione{Minestre e Primi Servizi}
 \input{ricette/zuppa}
 
-\sezione{Piatti Principali}
+\sezione{Vivande Maggiori}
 \input{ricette/cartoccio}
 \clearpage
 \input{ricette/patate}
