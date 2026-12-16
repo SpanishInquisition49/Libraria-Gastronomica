@@ -1,7 +1,7 @@
 % gwedizioni.sty -- stile dei ricettari G.W. Edizioni (libretto A5, stile antico)
-% Si usa con \documentclass[10pt,twoside]{extarticle}. Comandi:
+% Si usa con \documentclass[11pt,twoside]{extarticle}. Comandi:
 %   \titolo \sottotitolo \descrizione \edizione \annodistampa   dati del libro
-%   \logo \medaglione                     immagini di frontespizio e quarta
+%   \logo \logoquarta                     marchio di frontespizio e quarta
 %   \titolotavola \titoloprocedimento     titoletti ricorrenti
 %   \stampafrontespizio, ambiente prefazione, \tavola \sezione{Nome} \quartadicopertina
 \NeedsTeXFormat{LaTeX2e}
@@ -13,9 +13,11 @@
 \newcommand{\gw@descrizione}{}
 \newcommand*{\gw@edizione}{}
 \newcommand*{\gw@anno}{\MakeUppercase{\romannumeral\year}}
-\newcommand*{\gw@logo}{Figures/png/a-orizzontale-seppia}
-\newcommand*{\gw@medaglione}{Figures/png/a-medaglione-seppia}
-\newcommand*{\gw@titolotavola}{Tavola delle ricette}
+% Guida del marchio: per frontespizi e retrocopertine il verticale, mai ritinto
+\newcommand*{\gw@logo}{Figures/verticale-bordeaux}
+\newcommand*{\gw@logoquarta}{Figures/verticale-bordeaux}
+\newcommand*{\gw@titolotavola}{Tavola}
+\newcommand{\gw@sottotavola}{delle vivande che nell'opera\\ si contengono}
 \newcommand*{\gw@titoloprocedimento}{Del modo di farla}
 \newcommand*{\titolo}[1]{\renewcommand*{\gw@titolo}{#1}}
 \newcommand*{\sottotitolo}[1]{\renewcommand*{\gw@sottotitolo}{#1}}
@@ -23,29 +25,26 @@
 \newcommand*{\edizione}[1]{\renewcommand*{\gw@edizione}{#1}}
 \newcommand*{\annodistampa}[1]{\renewcommand*{\gw@anno}{#1}}
 \newcommand*{\logo}[1]{\renewcommand*{\gw@logo}{#1}}
-\newcommand*{\medaglione}[1]{\renewcommand*{\gw@medaglione}{#1}}
+\newcommand*{\logoquarta}[1]{\renewcommand*{\gw@logoquarta}{#1}}
 \newcommand*{\titolotavola}[1]{\renewcommand*{\gw@titolotavola}{#1}}
 \newcommand*{\titoloprocedimento}[1]{\renewcommand*{\gw@titoloprocedimento}{#1}}
 
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[italian]{babel}
-\RequirePackage{imfellEnglish}
-% "gwfell": IM Fell con le cifre allineate di EB Garamond, piu' leggibili.
-% I file gwfell-* si rigenerano con: python3 -I fonts/genera-font.py
-\DeclareFontFamily{T1}{gwfell}{}
-\DeclareFontShape{T1}{gwfell}{m}{n}{<-> gwfell-n}{}
-\DeclareFontShape{T1}{gwfell}{m}{it}{<-> gwfell-it}{}
-\DeclareFontShape{T1}{gwfell}{m}{sc}{<-> gwfell-sc}{}
-\DeclareFontShape{T1}{gwfell}{b}{n}{<-> ssub * gwfell/m/n}{}
-\DeclareFontShape{T1}{gwfell}{bx}{n}{<-> ssub * gwfell/m/n}{}
-\renewcommand*{\rmdefault}{gwfell}
-% niente espansione: non funziona con i caratteri virtuali
-\RequirePackage[expansion=false]{microtype}
+% Testo in IM Fell English; i numeri in EB Garamond allineato, piu' leggibile.
+% \cifre{...} cambia solo la famiglia: corsivo, corpo e colore restano.
+% La scala porta le cifre quasi all'altezza delle maiuscole di IM Fell.
+\RequirePackage[lining,scale=1.030]{ebgaramond}
+\RequirePackage{imfellEnglish}   % dopo ebgaramond: e' il carattere del testo
+\newcommand*{\gw@fontcifre}{\fontfamily{EBGaramond-LF}\mdseries\selectfont}
+\DeclareRobustCommand{\cifre}[1]{{\gw@fontcifre #1}}
+\RequirePackage{microtype}
 \RequirePackage[a5paper,inner=2.1cm,outer=1.9cm,vmargin=1.9cm,footskip=0.8cm]{geometry}
 \RequirePackage{graphicx}
 \RequirePackage[contents]{cuisine}
 \RequirePackage{booktabs}
+\RequirePackage{adjustbox}
 \RequirePackage{xcolor,pagecolor,tikz,pgfornament,eso-pic,lettrine,fancyhdr}
 
 % Carta ingiallita, inchiostro seppia e rosso mattone
@@ -77,7 +76,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyfoot[C]{\itshape --~\thepage~--}
+\fancyfoot[C]{\itshape --~\cifre{\thepage}~--}
 
 \newcommand{\fregio}[1][5cm]{{\centering\pgfornament[width=#1,color=rubrica]{88}\par}}
 \newcommand{\procedimento}{\par\smallskip\fregio[3.5cm]\smallskip
@@ -86,22 +85,37 @@
 \renewcommand{\LettrineFontHook}{\color{rubrica}}
 
 % Larghezze: totale, porzioni, numero del passo, ingrediente, quantità, unità
-\RecipeWidths{\textwidth}{0pt}{0pt}{6.4cm}{1.4cm}{1.6cm}
+\RecipeWidths{\textwidth}{0pt}{0pt}{6.8cm}{1.7cm}{2.1cm}
 % Ingredienti in alto, procedimento a tutta larghezza: nascondo il numero
 % che cuisine mette accanto al blocco degli ingredienti
 \renewcommand*{\recipestepnumberfont}[2]{}
+% Cifre senza scrivere \cifre: colonna delle quantita'
+\renewcommand*{\recipequantityfont}{\recipefont\gw@fontcifre}
 % Ricette numerate in cifre romane
 \renewcommand*{\recipenumberfont}[2]{\Large\color{rubrica}\Roman{r@cipenumber}.}
 % Commensali a sinistra, sotto il titolo, sulla riga dei tempi: cosi' il titolo
 % ha tutta la larghezza della pagina
 \let\titolooriginale\r@cipetitle
 \renewcommand{\r@cipetitle}[3]{%
-  \titolooriginale{#1}{}{{\recipeservingsfont #2}\hfill #3}}
+\titolooriginale{#1}{}{{\recipeservingsfont #2}\hfill #3}}
 \renewcommand*{\recipetitlefont}{\Large\scshape\hyphenpenalty=10000\spaceskip=0.35em\relax\color{rubrica}}
 \renewcommand*{\recipeservingsfont}{\itshape}
 \renewcommand*{\recipetimefont}{\itshape}
 
-\addto\captionsitalian{\renewcommand{\contentsname}{\centering\scshape\color{rubrica} \gw@titolotavola}}
+% code del fregio ai lati dei nomi di sezione: il fregio tagliato subito dopo il
+% pallino (al 41,5% della sua larghezza), larghe 0.18\textwidth ciascuna
+% #1 e #2: quanto tagliare a sinistra e a destra
+\newcommand*{\gw@coda}[2]{%
+  \raisebox{\dimexpr0.9ex-0.5\height}{\adjustbox{clip,trim={#1} 0pt {#2} 0pt}{%
+\pgfornament[width=0.4337\textwidth,color=rubrica]{88}}}}
+% Tavola all'antica: sezioni centrate, voci "Titolo, a car. N" senza puntini
+\AtBeginDocument{%
+  \renewcommand*{\l@section}[2]{%
+    \par\addvspace{0.9em}\noindent\makebox[\textwidth][s]{\itshape\color{rubrica}%
+    \gw@coda{0pt}{0.2537\textwidth}\hfill #1\hfill\gw@coda{0.2537\textwidth}{0pt}}%
+  \par\nopagebreak\smallskip}%
+  \renewcommand*{\l@subsection}[2]{%
+{\raggedright\hangindent=1.5em\hangafter=1\noindent #1, a~car.~\cifre{#2}\par}}}
 
 % Frontespizio di sezione: una pagina a sé, registrata nella tavola
 \newcommand{\sezione}[1]{%
@@ -129,35 +143,60 @@
     \vspace{0.6cm}
     {\large \gw@descrizione\par}
     \vfill
-    \includegraphics[width=5.5cm]{\gw@logo}\par
+    \includegraphics[width=3.2cm]{\gw@logo}\par
+    \vspace{0.3cm}
     \smallskip
     {\scshape \gw@edizione\par}
     {\gw@anno\par}
-  \end{titlepage}}
+\end{titlepage}}
 
 % Pagina della prefazione: \begin{prefazione}{Titolo} testo \end{prefazione}
 \newenvironment{prefazione}[1]{%
   \thispagestyle{empty}%
-  \addcontentsline{toc}{section}{#1}%
   \vspace*{1cm}
   {\centering\LARGE\scshape\color{rubrica} #1\par}
   \smallskip
   \fregio[3.5cm]
   \bigskip
-  \large\hyphenpenalty=10000\emergencystretch=3em\tolerance=3000\relax}%
- {\par\clearpage}
+\large\emergencystretch=3em\tolerance=3000\relax}%
+{\par\clearpage}
+
+% Avviso in testa a una ricetta:
+% \freeform \avvertenza{...} \newstep, prima degli ingredienti
+\newcommand{\avvertenza}[1]{{\itshape\color{rubrica}#1\par}}
+
+% Etichette dell'elenco, a filo del margine: -1.7cm e' la larghezza della
+% colonna delle quantita' in \RecipeWidths
+\newcommand{\gw@etichetta}[1]{\makebox[0pt][l]{\hspace{-1.7cm}\rmfamily\itshape\color{rubrica}#1}}
+% \occorrente va prima del primo \ingredient, \arnesi{...} dopo l'ultimo
+\newcommand{\occorrente}{\ingredient[\gw@etichetta{Dell'occorrente}]{}{\rule{0pt}{0pt}}}
+\newcommand{\arnesi}[1]{%
+\ingredient[\gw@etichetta{Degli arnesi}]{}{\rule{0pt}{1.45em}\itshape #1}}
+
+% Pagina rigata per le note di chi cucina
+\newcommand{\annotazioni}{%
+  \clearpage\thispagestyle{empty}%
+  {\centering\imfellEnglish\Large\scshape\color{rubrica} Delle annotazioni\par}
+  \smallskip\fregio[3.5cm]\medskip
+  \foreach \i in {1,...,16}{\vspace{0.78cm}{\color{inchiostro!35}\hrule}}
+\clearpage}
 
 \newcommand{\tavola}{%
-  \tableofcontents
+  {\centering
+    {\LARGE\scshape\color{rubrica}\gw@titolotavola\par}\smallskip
+  {\itshape\gw@sottotavola\par}}
+  \smallskip\fregio[3.5cm]
   \medskip
-  \fregio
-  \clearpage}
+  \@starttoc{toc}%
+  \par\bigskip
+  {\centering\itshape Il fine della Tavola.\par}
+\clearpage}
 
 % Il numero totale delle pagine deve essere un multiplo di 4
 \newcommand{\quartadicopertina}{%
   \clearpage\thispagestyle{empty}%
   \vspace*{\fill}
-  {\centering\includegraphics[width=3.5cm]{\gw@medaglione}\par}
-  \vspace*{\fill}}
+  {\centering\includegraphics[width=2.6cm]{\gw@logoquarta}\par}
+\vspace*{\fill}}
 
 \endinput

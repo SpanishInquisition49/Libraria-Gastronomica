@@ -14,6 +14,7 @@ build/
 # PDF generati dai sorgenti
 /main.pdf
 /libretto.pdf
+/copertina.pdf
 
 
 # Editor e sistema

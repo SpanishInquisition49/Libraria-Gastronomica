@@ -12,10 +12,12 @@ Serve una distribuzione TeX Live con `pdflatex` e, fra gli altri, i pacchetti
 `cuisine`, `imfellEnglish`, `ebgaramond`, `pgfornament`, `lettrine` e `pdfpages`.
 
 ```sh
-pdflatex main.tex       # il libro, una pagina A5 per foglio
-pdflatex main.tex       # seconda passata, per la tavola e le cornici
-pdflatex libretto.tex   # la versione da stampare, su fogli A4
+make             # libro, libretto e copertina
+make libro       # solo main.pdf
+make pulisci     # cancella i file di compilazione
 ```
+
+`make aiuto` elenca tutti i comandi. Serve `latexmk`.
 
 ## Stampa e rilegatura
 
@@ -24,18 +26,22 @@ pdflatex libretto.tex   # la versione da stampare, su fogli A4
 2. Tenere i fogli nell'ordine di uscita, piegarli insieme a metà.
 3. Cucire o pinzare sulla piega.
 
+La copertina (`copertina.pdf`) è un foglio A4 a sé: stamparla su cartoncino, su
+una sola facciata, piegarla a metà attorno al libretto e cucire insieme.
+
 ## Struttura
 
 | Percorso | Contenuto |
 |---|---|
+| `Makefile` | comandi di compilazione |
 | `main.tex` | ordine delle sezioni e delle ricette |
 | `frontespizio.tex` | titolo, sottotitolo, edizione e anno |
 | `prefazione.tex` | la *Praefatio* |
 | `ricette/` | una cartella per sezione, un file per ricetta |
 | `gwedizioni.sty` | tutto lo stile editoriale |
 | `libretto.tex` | disposizione delle pagine per la stampa |
+| `copertina.tex` | prima e quarta di copertina |
 | `Figures/` | marchio della casa editrice |
-| `gwfell-*`, `fonts/` | carattere con cifre leggibili, e lo script che lo genera |
 
 ## Modificare il libro
 
@@ -60,8 +66,9 @@ relativo `\input` in `main.tex`:
 **Numero di pagine.** Deve restare un multiplo di 4, e `signature` in
 `libretto.tex` deve essere uguale al totale (ora 16).
 
-**Carattere.** IM Fell English, con le sole cifre prese da EB Garamond. Per
-rigenerare i file `gwfell-*`: `python3 -I fonts/genera-font.py`.
+**Caratteri.** IM Fell English per il testo, EB Garamond per i numeri. Quantità,
+pagine e tavola sono automatiche; nel testo delle ricette i numeri vanno scritti
+`\cifre{45}`.
 
 ## Licenza
 
@@ -73,6 +80,4 @@ commerciale non è consentito.
 Fanno eccezione:
 
 - il marchio e il ritratto di G.W. Edizioni in `Figures/`, **tutti i diritti
-  riservati**;
-- i file `gwfell-*`, derivati dalle metriche di IM Fell English ed EB Garamond,
-  che seguono la [SIL Open Font License](https://openfontlicense.org).
+  riservati**.
