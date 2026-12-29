@@ -1,0 +1,48 @@
+% Copertina: un foglio A4 orizzontale, da stampare su cartoncino e piegare a
+% meta' attorno al libretto. A sinistra la quarta, a destra la prima.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage[a4paper,landscape,margin=0pt]{geometry}
+\usepackage{imfellEnglish,graphicx,xcolor,pagecolor,tikz,pgfornament}
+
+% Colori del marchio, dalla guida di G.W. Edizioni
+\definecolor{bordeaux}{HTML}{4A1C1C}
+\definecolor{avorio}{HTML}{F2E9D5}
+\pagecolor{bordeaux}
+
+% Titolo, sottotitolo e anno sono quelli scritti in frontespizio.tex
+\newcommand{\titolo}[1]{\def\iltitolo{#1}}
+\newcommand{\sottotitolo}[1]{\def\ilsottotitolo{#1}}
+\newcommand{\annodistampa}[1]{\def\lanno{#1}}
+\newcommand{\descrizione}[1]{}
+\newcommand{\edizione}[1]{}
+\newcommand{\stampafrontespizio}{}
+
+\begin{document}
+\input{frontespizio}
+\pagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,color=avorio,text=avorio]
+  % filetti: #1 ascissa del lato sinistro di ciascuna facciata
+  \foreach \x in {0,14.85} {
+    \draw[line width=1.2pt] ([shift={(\x cm+1cm,1cm)}]current page.south west)
+      rectangle ([shift={(\x cm+13.85cm,20cm)}]current page.south west);
+    \draw[line width=0.4pt] ([shift={(\x cm+1.14cm,1.14cm)}]current page.south west)
+      rectangle ([shift={(\x cm+13.71cm,19.86cm)}]current page.south west);
+  }
+  % prima di copertina
+  \begin{scope}[shift={([xshift=22.275cm]current page.south west)}]
+    \node[text width=11cm,align=center] at (0,15.2cm)
+      {\fontsize{44}{50}\selectfont\scshape \iltitolo\par};
+    \node at (0,11.9cm) {\LARGE\itshape \ilsottotitolo};
+    \node at (0,10.6cm) {\pgfornament[width=6cm,color=avorio]{88}};
+    \node at (0,6.6cm) {\includegraphics[width=3.4cm]{Figures/medaglione-avorio}};
+    \node at (0,3cm) {\large\scshape G.W. Edizioni};
+    \node at (0,2.3cm) {\lanno};
+  \end{scope}
+  % quarta di copertina
+  \node at ([shift={(7.425cm,10.5cm)}]current page.south west)
+    {\includegraphics[width=3.4cm]{Figures/verticale-avorio}};
+\end{tikzpicture}
+\end{document}
